@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Wizard | Karmveer Singh Ranawat</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Major+Mono+Display&display=swap');
+        
+        body {
+            font-family: 'Space Mono', monospace;
+            background-color: #000;
+            color: #fff;
+            overflow-x: hidden;
+        }
+        
+        .vhs-effect {
+            position: relative;
+        }
+        
+        .vhs-effect::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(0deg, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0) 20%);
+            pointer-events: none;
+            z-index: 10;
+        }
+        
+        .vhs-effect::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(255,255,255,0.03),
+                rgba(255,255,255,0.03) 1px,
+                transparent 1px,
+                transparent 2px
+            );
+            pointer-events: none;
+            z-index: 10;
+        }
+        
+        .terminal {
+            border: 1px solid #333;
+            background-color: rgba(0,0,0,0.7);
+            box-shadow: 0 0 10px rgba(255,255,255,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .terminal:hover {
+            background-color: rgba(30,30,30,0.9);
+            border-color: #555;
+            box-shadow: 0 0 15px rgba(255,255,255,0.2);
+        }
+
+        .terminal:hover .terminal-header {
+            background-color: #222;
+        }
+
+        .project-card {
+            transition: all 0.3s ease;
+        }
+
+        .project-card:hover {
+            background-color: rgba(30,30,30,0.9);
+            border-color: #555;
+        }
+
+        .skill-tag {
+            transition: all 0.2s ease;
+        }
+
+        .skill-tag:hover {
+            background-color: #444 !important;
+        }
+
+        .social-icon {
+            transition: all 0.2s ease;
+        }
+
+        .social-icon:hover {
+            color: #aaa !important;
+            transform: scale(1.2);
+        }
+        
+        .terminal-header {
+            background-color: #111;
+            padding: 5px 10px;
+            border-bottom: 1px solid #333;
+        }
+        
+        .terminal-body {
+            padding: 15px;
+        }
+        
+        .command {
+            color: #0f0;
+        }
+        
+        .cursor {
+            display: inline-block;
+            width: 10px;
+            height: 20px;
+            background-color: #0f0;
+            animation: blink 1s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+        
+        .ascii-art {
+            line-height: 1;
+            font-family: 'Major Mono Display', monospace;
+            font-size: 8px;
+            letter-spacing: -1px;
+        }
+        
+        .pixel-border {
+            border: 2px solid #fff;
+            position: relative;
+        }
+        
+        .pixel-border::before {
+            content: "";
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            border: 1px solid #fff;
+            z-index: -1;
+        }
+        
+        .retro-btn {
+            border: 1px solid #fff;
+            padding: 8px 15px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+        
+        .retro-btn:hover {
+            background-color: #fff;
+            color: #000;
+        }
+        
+        .retro-btn::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: all 0.5s;
+        }
+        
+        .retro-btn:hover::before {
+            left: 100%;
+        }
+        
+        .grid-pattern {
+            background-image: 
+                linear-gradient(#333 1px, transparent 1px),
+                linear-gradient(90deg, #333 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+    </style>
+</head>
+<body class="vhs-effect">
+    <div class="container mx-auto px-4 py-8 max-w-6xl">
+        <!-- Header -->
+        <header class="flex flex-col md:flex-row justify-between items-start md:items-center mb-12">
+            <div class="mb-6 md:mb-0">
+                <h1 class="text-4xl md:text-6xl font-bold mb-2">Karmveer Singh Ranawat</h1>
+                <h2 class="text-2xl md:text-3xl text-gray-300">CYBER WIZARD</h2>
+            </div>
+            
+            <div class="terminal w-full md:w-64">
+                <div class="terminal-header flex items-center">
+                    <div class="flex space-x-2 mr-4">
+                        <div class="w-3 h-3 bg-red-500 rounded-full"></div>
+                        <div class="w-3 h-3 bg-yellow-500 rounded-full"></div>
+                        <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+                    </div>
+                    <span class="text-xs">terminal</span>
+                </div>
+                <div class="terminal-body">
+                    <p class="text-sm mb-1"><span class="command">$ whoami</span></p>
+                    <p class="text-sm mb-4">senior_analyst@ey:~$</p>
+                    <p class="text-sm mb-1"><span class="command">$ location</span></p>
+                    <p class="text-sm mb-4">india</p>
+                    <p class="text-sm mb-1"><span class="command">$ status</span></p>
+                    <p class="text-sm">building the future<span class="cursor"></span></p>
+                </div>
+            </div>
+        </header>
+        
+        <!-- Main Content -->
+        <main class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Left Column -->
+            <div class="md:col-span-2 space-y-12">
+                <!-- About -->
+                <section class="p-6 terminal">
+                    <h3 class="text-xl font-bold mb-4 border-b border-gray-700 pb-2">ABOUT</h3>
+                    <p class="mb-4">Senior Analyst at Ernst & Young (EY) India with a BCA degree specializing in IoT. Passionate about AI, Cybersecurity, IoT, DevOps, Web3, and Automation.</p>
+                    <div class="grid grid-cols-2 gap-4 text-sm">
+                        <div>
+                            <p class="font-bold">EMAIL</p>
+                            <p>karmveerranawat+resume@gmail.com</p>
+                        </div>
+                        <div>
+                            <p class="font-bold">PHONE</p>
+                            <p>+91 73405 60150</p>
+                        </div>
+                        <div>
+                            <p class="font-bold">LANGUAGES</p>
+                            <p>English, Hindi</p>
+                        </div>
+                        <div>
+                            <p class="font-bold">INTERESTS</p>
+                            <p>Stock Trading, UI/UX, Blogging</p>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Experience -->
+                <section class="p-6 terminal">
+                    <h3 class="text-xl font-bold mb-4 border-b border-gray-700 pb-2">EXPERIENCE</h3>
+                    
+                    <div class="mb-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h4 class="font-bold">ERNST & YOUNG (EY)</h4>
+                            <span class="text-sm bg-white text-black px-2 py-1">2023 - Present</span>
+                        </div>
+                        <p class="text-sm italic mb-2">Senior Analyst</p>
+                        <ul class="list-disc list-inside text-sm space-y-1">
+                            <li>Built automation pipelines reducing deployment time from 3 weeks to 3 days</li>
+                            <li>Led development of EY Quark, a proprietary Software Asset Management tool</li>
+                            <li>Handled client-facing deployments and solution delivery</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h4 class="font-bold">AURAVITA</h4>
+                            <span class="text-sm bg-white text-black px-2 py-1">2022 - Present</span>
+                        </div>
+                        <p class="text-sm italic mb-2">Co-founder - AI-Powered Healthcare Platform</p>
+                        <ul class="list-disc list-inside text-sm space-y-1">
+                            <li>Leading cross-functional product development of FHIR-compliant MVP</li>
+                            <li>Orchestrating peer-to-peer vitals sharing system with WebRTC, FastAPI</li>
+                            <li>Managing team of 10+ developers and designers</li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <div class="flex justify-between items-start mb-2">
+                            <h4 class="font-bold">DECUBE</h4>
+                            <span class="text-sm bg-white text-black px-2 py-1">2021 - 2022</span>
+                        </div>
+                        <p class="text-sm italic mb-2">Co-founder - Digital Signature & Cybersecurity Suite</p>
+                        <ul class="list-disc list-inside text-sm space-y-1">
+                            <li>Built document signing solutions using Docker, NGINX, reverse proxy</li>
+                            <li>Served 4 enterprise clients in digital compliance and e-signature integration</li>
+                        </ul>
+                    </div>
+                </section>
+                
+                <!-- Projects -->
+                <section class="p-6 terminal">
+                    <h3 class="text-xl font-bold mb-4 border-b border-gray-700 pb-2">PROJECTS</h3>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="p-4 border border-gray-700 project-card">
+                            <h4 class="font-bold mb-2">Stormbreaker</h4>
+                            <p class="text-sm mb-2">IoT-powered smart farming solution using sensors and AI recommendations</p>
+                            <span class="text-xs bg-gray-800 px-2 py-1 skill-tag">IoT</span>
+                            <span class="text-xs bg-gray-800 px-2 py-1">AI</span>
+                        </div>
+                        
+                        <div class="p-4 border border-gray-700">
+                            <h4 class="font-bold mb-2">Face Auth MLOps</h4>
+                            <p class="text-sm mb-2">Dockerized web app using Flask, ML, and face recognition for passwordless auth</p>
+                            <span class="text-xs bg-gray-800 px-2 py-1">ML</span>
+                            <span class="text-xs bg-gray-800 px-2 py-1">Docker</span>
+                        </div>
+                        
+                        <div class="p-4 border border-gray-700">
+                            <h4 class="font-bold mb-2">Certificate Generator</h4>
+                            <p class="text-sm mb-2">Script-based tool to auto-generate and send certificates via email</p>
+                            <span class="text-xs bg-gray-800 px-2 py-1">PHP</span>
+                            <span class="text-xs bg-gray-800 px-2 py-1">JS</span>
+                        </div>
+                        
+                        <div class="p-4 border border-gray-700">
+                            <h4 class="font-bold mb-2">Auravita + Beckn</h4>
+                            <p class="text-sm mb-2">Beckn-based health ecosystem for open doctor-pharmacy-lab access</p>
+                            <span class="text-xs bg-gray-800 px-2 py-1">Healthcare</span>
+                            <span class="text-xs bg-gray-800 px-2 py-1">Integration</span>
+                        </div>
+                    </div>
+                </section>
+            </div>
+            
+            <!-- Right Column -->
+            <div class="space-y-8">
+                <!-- Skills -->
+                <section class="p-6 terminal">
+                    <h3 class="text-xl font-bold mb-4 border-b border-gray-700 pb-2">SKILLS</h3>
+                    
+                    <div class="mb-4">
+                        <h4 class="font-bold mb-2">LANGUAGES</h4>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-xs bg-gray-800 px-2 py-1">Python</span>
+                            <span class="text-xs bg-gray-800 px-2 py-1">Java</span>
+                            <span class="text-xs bg-gray-800 px-2 py-1">JavaScript</span>
+                            <span class="text-xs bg-gray-800 px-2 py-1">SQL</span>
+                            <span class="text-xs bg-gray-800 px-2 py-1">Bash</span>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <h4 class="font-bold mb-2">FRAMEWORKS</h4>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-xs bg-gray-800 px-2 py-1">FastAPI</span>
+                            <span class="text-xs bg-gray-800 px-2 py-1">Flask</span>
+                            <span class="text-xs bg-gray-800 px-2 py-1">React</span>
+                            <span class="text-xs bg-gray-800 px-2 py-1">Express</span>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <h4 class="font-bold mb-2">DEVOPS</h4>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-xs bg-gray-800 px-2 py-1">Docker</span>
+                            <span class="text-xs bg-gray-800 px-2 py-1">Jenkins</span>
+                            <span class="text-xs bg-gray-800 px-2 py-1">NGINX</span>
+                            <span class="text-xs bg-gray-800 px-2 py-1">Ansible</span>
+                            <span class="text-xs bg-gray-800 px-2 py-1">Git</span>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-bold mb-2">TOOLS</h4>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-xs bg-gray-800 px-2 py-1">Figma</span>
+                            <span class="text-xs bg-gray-800 px-2 py-1">VS Code</span>
+                            <span class="text-xs bg-gray-800 px-2 py-1">Postman</span>
+                            <span class="text-xs bg-gray-800 px-2 py-1">GitHub</span>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Publications -->
+                <section class="p-6 terminal">
+                    <h3 class="text-xl font-bold mb-4 border-b border-gray-700 pb-2">PUBLICATIONS</h3>
+                    
+                    <div class="mb-4">
+                        <h4 class="font-bold mb-1">Research Paper</h4>
+                        <p class="text-sm italic">Smart Phone & IoT-Based Intellectual Messaging of Platform Details in Railways</p>
+                        <p class="text-xs">Published in Springer, Singapore</p>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-bold mb-1">Technical Blogging</h4>
+                        <p class="text-sm">Medium articles on automation, IoT, and scripting tools</p>
+                    </div>
+                </section>
+                
+                <!-- Communities -->
+                <section class="p-6 terminal">
+                    <h3 class="text-xl font-bold mb-4 border-b border-gray-700 pb-2">COMMUNITIES</h3>
+                    
+                    <div class="mb-2">
+                        <h4 class="font-bold">WEBCRUX</h4>
+                        <p class="text-sm">Founder of Web3 & dev community with 350+ members</p>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-bold">TECH VOLUNTEER</h4>
+                        <p class="text-sm">Contributor for multiple college and external events</p>
+                    </div>
+                </section>
+                
+                <!-- Hobbies -->
+                <section class="p-6 terminal">
+                    <h3 class="text-xl font-bold mb-4 border-b border-gray-700 pb-2">HOBBIES</h3>
+                    
+                    <div class="grid grid-cols-2 gap-2 text-sm">
+                        <div class="flex items-center">
+                            <i class="fas fa-tv mr-2"></i>
+                            <span>Sci-Fi Cartoons</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-headphones mr-2"></i>
+                            <span>Music</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-yin-yang mr-2"></i>
+                            <span>Meditation</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-chart-line mr-2"></i>
+                            <span>Stock Market</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-paint-brush mr-2"></i>
+                            <span>Design</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-gamepad mr-2"></i>
+                            <span>Pokémon</span>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+        
+        <!-- Footer -->
+        <footer class="mt-16 border-t border-gray-800 pt-8 text-center text-sm">
+            <div class="flex justify-center space-x-6 mb-4">
+                <a href="#" class="social-icon"><i class="fab fa-github"></i></a>
+                <a href="#" class="hover:text-gray-400"><i class="fab fa-linkedin"></i></a>
+                <a href="#" class="hover:text-gray-400"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="hover:text-gray-400"><i class="fab fa-medium"></i></a>
+            </div>
+            <p>© 2023 CYBER WIZARD | KARMBEER SINGH RANAWAT</p>
+            <p class="text-xs mt-2 text-gray-500">This terminal session will self-destruct in 5...4...3...</p>
+        </footer>
+    </div>
+    
+    <script>
+        // Typewriter effect for terminal
+        const commands = [
+            "building the future",
+            "automating workflows",
+            "securing systems",
+            "creating value",
+            "learning constantly"
+        ];
+        
+        let currentCommand = 0;
+        const cursor = document.querySelector('.cursor');
+        const statusElement = document.querySelector('.terminal-body p:last-child');
+        
+        function typeWriter() {
+            let i = 0;
+            const text = commands[currentCommand];
+            statusElement.innerHTML = text.substring(0, i) + '<span class="cursor"></span>';
+            
+            const typing = setInterval(() => {
+                i++;
+                statusElement.innerHTML = text.substring(0, i) + '<span class="cursor"></span>';
+                
+                if (i === text.length) {
+                    clearInterval(typing);
+                    setTimeout(() => {
+                        deleteText();
+                    }, 2000);
+                }
+            }, 100);
+        }
+        
+        function deleteText() {
+            let text = statusElement.textContent;
+            let length = text.length;
+            
+            const deleting = setInterval(() => {
+                length--;
+                statusElement.innerHTML = text.substring(0, length) + '<span class="cursor"></span>';
+                
+                if (length === 0) {
+                    clearInterval(deleting);
+                    currentCommand = (currentCommand + 1) % commands.length;
+                    setTimeout(() => {
+                        typeWriter();
+                    }, 500);
+                }
+            }, 50);
+        }
+        
+        // Start the typewriter effect
+        setTimeout(() => {
+            typeWriter();
+        }, 1000);
+        
+        // Glitch effect on hover
+        const glitchElements = document.querySelectorAll('.glitch');
+        glitchElements.forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                el.classList.add('active');
+            });
+            
+            el.addEventListener('mouseleave', () => {
+                el.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
